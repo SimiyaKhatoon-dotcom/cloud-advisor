@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Advisor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background-color: #f4f8fc;
+            font-family: Arial, sans-serif;
+            color: #222;
+        }
+
+        /* Complete webpage alignment */
+        main {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1, h2, h3, h4, h5 {
+            text-align: center;
+        }
+
+        h1 {
+            color: #003366;
+            font-size: 36px;
+        }
+
+        main > img {
+            display: block;
+            height: 150px;
+            width: auto;
+            margin: 20px auto;
+        }
+
+        main > h5 {
+            padding: 12px;
+            background-color: #eaf4ff;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: #0066cc;
+        }
+
+        details {
+            background-color: #eaf4ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #how-it-works {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .steps {
+            background-color: #f4f8fc;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 700px;
+            border-radius: 10px;
+        }
+
+        .steps h3 {
+            color: #0066cc;
+        }
+
+        .questionnaire {
+            text-align: left;
+            padding: 25px;
+        }
+
+        .start-button {
+            background-color: #0066cc;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        input[type="submit"] {
+            background-color: #0066cc;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #faq {
+            width: 100%;
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 30px;
+            background-color: #eaf4ff;
+            border-radius: 12px;
+        }
+
+        #faq details {
+            background-color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer a {
+            color: #0066cc;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            main {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            #faq {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <header style="
+    background:linear-gradient(120deg,#071b3a,#0756a5,#168acb);
+    padding:20px 15px;
+    text-align:center;
+    border-radius:0 0 15px 15px;">
+
+    <h1 style="
+    font-size:48px;
+    font-family:Arial,sans-serif;
+    font-weight:bold;
+    text-align:center;
+    letter-spacing:3px;
+    color:#ffffff;
+    text-shadow:2px 3px 8px rgba(0,0,0,0.3);
+    margin-bottom:10px;">
+
+    ☁ CLOUD <span style="color:#64d8ff;">ADVISOR</span>
+
+</h1>
+
+<p style="
+    text-align:center;
+    color:#eaf6ff;
+    font-size:18px;
+    letter-spacing:1px;
+    margin-top:0;">
+
+    Discover the Right Cloud Solution for Your Needs
+</p>
+</header>
+<h5>Home | About | Services | Get Recommendation</h5>
+
+    <img src="images\images.jpeg" alt="Cloud Advisor" height="150">
+
+    <!-- Cloud Computing Models Section -->
+<section id="models" style="
+    padding:60px 25px;
+    background:linear-gradient(135deg,#eaf4ff,#f4f0ff);
+    text-align:center;
+    font-family:Arial,sans-serif;">
+
+    <h2 style="
+        color:#17365d;
+        font-size:32px;
+        margin-bottom:15px;">
+        Cloud Computing Models
+    </h2>
+
+    <p style="
+        color:#555;
+        font-size:17px;
+        max-width:800px;
+        margin:0 auto 40px;">
+        Explore the three main cloud computing service models.
+        Understand their features, services and benefits to
+        choose the right model for your requirements.
+    </p>
+
+    <style>
+        .model-card {
+            background:white;
+            width:300px;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 5px 18px rgba(0,0,0,0.12);
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .model-card:hover {
+            transform:translateY(-7px);
+            box-shadow:0 9px 25px rgba(0,0,0,0.18);
+        }
+
+        .model-details {
+            display:none;
+            text-align:left;
+            background:white;
+            max-width:950px;
+            margin:30px auto 0;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 18px rgba(0,0,0,0.12);
+            line-height:1.8;
+        }
+
+        .model-radio {
+            display:none;
+        }
+
+        .model-radio:checked + .model-details {
+            display:block;
+        }
+    </style>
+
+    <!-- Model Cards -->
+    <div style="
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:25px;">
+
+        <!-- IaaS Card -->
+        <label for="iaas" class="model-card"
+               style="border-top:6px solid #0078d4;">
+
+            <h2 style="color:#0078d4;">
+                ☁ IaaS
+            </h2>
+
+            <h3 style="color:#333;">
+                Infrastructure as a Service
+            </h3>
+
+            <p style="color:#555;line-height:1.7;">
+                Provides virtual servers, storage and
+                networking resources over the internet.
+            </p>
+
+            <b style="color:#0078d4;">
+                Click to Explore →
+            </b>
+        </label>
+
+        <!-- PaaS Card -->
+        <label for="paas" class="model-card"
+               style="border-top:6px solid #8e44ad;">
+
+            <h2 style="color:#8e44ad;">
+                ☁ PaaS
+            </h2>
+
+            <h3 style="color:#333;">
+                Platform as a Service
+            </h3>
+
+            <p style="color:#555;line-height:1.7;">
+                Provides a platform to develop, test
+                and deploy applications.
+            </p>
+
+            <b style="color:#8e44ad;">
+                Click to Explore →
+            </b>
+        </label>
+
+        <!-- SaaS Card -->
+        <label for="saas" class="model-card"
+               style="border-top:6px solid #16a085;">
+
+            <h2 style="color:#16a085;">
+                ☁ SaaS
+            </h2>
+
+            <h3 style="color:#333;">
+                Software as a Service
+            </h3>
+
+            <p style="color:#555;line-height:1.7;">
+                Provides ready-to-use software
+                through the internet.
+            </p>
+
+            <b style="color:#16a085;">
+                Click to Explore →
+            </b>
+        </label>
+
+    </div>
+
+    <!-- IaaS Details -->
+    <input type="radio" name="model"
+           id="iaas" class="model-radio">
+
+    <div class="model-details"
+         style="border-left:6px solid #0078d4;">
+
+        <h2 style="color:#0078d4;">
+            Infrastructure as a Service (IaaS)
+        </h2>
+
+        <p>
+            IaaS is a cloud computing model that provides
+            virtualized computing resources such as servers,
+            storage and networking over the internet.
+            Users can manage their operating systems and
+            applications without purchasing physical hardware.
+        </p>
+
+        <h3 style="color:#0078d4;"><u>Main Features</u></h3>
+        <ul>
+            <li>Virtual machines and servers</li>
+            <li>Cloud storage and networking</li>
+            <li>Flexible resource management</li>
+            <li>Scalable computing resources</li>
+        </ul>
+
+        <h3 style="color:#0078d4;"><u>Popular Examples</u></h3>
+        <ul>
+            <li>Amazon EC2</li>
+            <li>Microsoft Azure Virtual Machines</li>
+            <li>Google Compute Engine</li>
+        </ul>
+
+        <h3 style="color:#0078d4;"><u>Key Benefits</u></h3>
+        <p>
+            Reduces hardware costs, provides flexibility,
+            supports scalability and gives users more control
+            over their infrastructure.
+        </p>
+
+    </div>
+
+    <!-- PaaS Details -->
+    <input type="radio" name="model"
+           id="paas" class="model-radio">
+
+    <div class="model-details"
+         style="border-left:6px solid #8e44ad;">
+
+        <h2 style="color:#8e44ad;">
+            Platform as a Service (PaaS)
+        </h2>
+
+        <p>
+            PaaS is a cloud computing model that provides
+            a platform for developers to build, test,
+            run and deploy applications without managing
+            the underlying infrastructure.
+        </p>
+
+        <h3 style="color:#8e44ad;"><u>Main Features</u></h3>
+        <ul>
+            <li>Application development tools</li>
+            <li>Database management</li>
+            <li>Development and testing environment</li>
+            <li>Automatic infrastructure management</li>
+        </ul>
+
+        <h3 style="color:#8e44ad;"><u>Popular Examples</u></h3>
+        <ul>
+            <li>Google App Engine</li>
+            <li>Microsoft Azure App Service</li>
+            <li>Heroku</li>
+        </ul>
+
+        <h3 style="color:#8e44ad;"><u>Key Benefits</u></h3>
+        <p>
+            Saves development time, reduces infrastructure
+            management work, supports collaboration and
+            makes application deployment easier.
+        </p>
+
+    </div>
+
+    <!-- SaaS Details -->
+    <input type="radio" name="model"
+           id="saas" class="model-radio">
+
+    <div class="model-details"
+         style="border-left:6px solid #16a085;">
+
+        <h2 style="color:#16a085;">
+            Software as a Service (SaaS)
+        </h2>
+
+        <p>
+            SaaS is a cloud computing model that provides
+            ready-to-use software applications through
+            the internet. Users can access the software
+            using a web browser without installing or
+            maintaining it themselves.
+        </p>
+
+        <h3 style="color:#16a085;"><u>Main Features</u></h3>
+        <ul>
+            <li>Access through the internet</li>
+            <li>No complex installation required</li>
+            <li>Automatic software updates</li>
+            <li>Subscription-based pricing options</li>
+        </ul>
+
+        <h3 style="color:#16a085;"><u>Popular Examples</u></h3>
+        <ul>
+            <li>Google Docs</li>
+            <li>Gmail</li>
+            <li>Microsoft 365</li>
+            <li>Dropbox</li>
+        </ul>
+
+        <h3 style="color:#16a085;"><u>Key Benefits</u></h3>
+        <p>
+            Easy accessibility, low maintenance,
+            automatic updates and reduced software
+            installation costs.
+        </p>
+
+    </div>
+
+</section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+
+        <h2 style="font-size:30px;">How It Works</h2>
+
+        <p>Find the right cloud service model in just four simple steps.</p>
+
+        <div class="steps">
+
+            <h3>1. Answer Questions</h3>
+            <p>Answer a few questions about your requirements, budget and priorities.</p>
+
+            <h3>2. Analyze Responses</h3>
+            <p>Our system analyzes your answers using predefined conditions.</p>
+
+            <h3>3. Find the Best Match</h3>
+            <p>The system identifies the most suitable model: IaaS, PaaS or SaaS.</p>
+
+            <h3>4. Get Recommendation</h3>
+            <p>Receive a cloud service recommendation based on your needs.</p>
+
+        </div>
+    </section>
+
+    <!-- Cloud Providers Section -->
+<section id="providers" style="
+    padding:60px 25px;
+    background:linear-gradient(135deg,#eaf4ff,#f4f0ff);
+    text-align:center;
+    font-family:Arial,sans-serif;">
+
+    <h2 style="
+        color:#17365d;
+        font-size:32px;
+        margin-bottom:15px;">
+        Popular Cloud Service Providers
+    </h2>
+
+    <p style="
+        color:#555;
+        font-size:17px;
+        max-width:800px;
+        margin:0 auto 40px;">
+        Explore the world's leading cloud computing platforms.
+        Compare their services, features and benefits to find
+        the right solution for your needs.
+    </p>
+
+    <div style="
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:25px;">
+
+        <!-- AWS -->
+        <div style="
+            background:white;
+            width:300px;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 5px 18px rgba(0,0,0,0.12);
+            border-top:6px solid #ff9900;
+            text-align:left;">
+
+            <h2 style="color:#e68a00;text-align:center;">
+                ☁ AWS
+            </h2>
+
+            <h3 style="color:#333;">
+                Amazon Web Services
+            </h3>
+
+            <p style="color:#555;line-height:1.7;">
+                AWS is a cloud computing platform provided by
+                Amazon. It offers computing power, storage,
+                databases, networking and many other services.
+            </p>
+
+            <h4 style="color:#e68a00;">Popular Services</h4>
+            <ul style="color:#555;line-height:1.8;">
+                <li>Amazon EC2 – Virtual Servers</li>
+                <li>Amazon S3 – Cloud Storage</li>
+                <li>Amazon RDS – Database Service</li>
+                <li>AWS Lambda – Serverless Computing</li>
+            </ul>
+
+            <h4 style="color:#e68a00;">Key Benefits</h4>
+            <p style="color:#555;line-height:1.7;">
+                Flexible pricing, scalability, security and
+                a wide range of cloud services.
+            </p>
+
+            <p style="text-align:center;">
+                <a href="https://aws.amazon.com/"
+                   target="_blank"
+                   style="color:#e68a00;font-weight:bold;">
+                   Explore AWS →
+                </a>
+            </p>
+        </div>
+
+        <!-- IBM CLOUD -->
+        <div style="
+            background:white;
+            width:300px;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 5px 18px rgba(0,0,0,0.12);
+            border-top:6px solid #1261fe;
+            text-align:left;">
+
+            <h2 style="color:#1261fe;text-align:center;">
+                ☁ IBM Cloud
+            </h2>
+
+            <h3 style="color:#333;">
+                IBM Cloud Platform
+            </h3>
+
+            <p style="color:#555;line-height:1.7;">
+                IBM Cloud is a cloud computing platform developed
+                by IBM. It provides computing, storage, AI,
+                security and hybrid cloud solutions.
+            </p>
+
+            <h4 style="color:#1261fe;">Popular Services</h4>
+            <ul style="color:#555;line-height:1.8;">
+                <li>IBM Cloud Virtual Servers</li>
+                <li>IBM Cloud Object Storage</li>
+                <li>IBM Cloud Databases</li>
+                <li>IBM Watson AI Services</li>
+            </ul>
+
+            <h4 style="color:#1261fe;">Key Benefits</h4>
+            <p style="color:#555;line-height:1.7;">
+                Strong security, hybrid cloud support,
+                AI capabilities and enterprise solutions.
+            </p>
+
+            <p style="text-align:center;">
+                <a href="https://www.ibm.com/cloud"
+                   target="_blank"
+                   style="color:#1261fe;font-weight:bold;">
+                   Explore IBM Cloud →
+                </a>
+            </p>
+        </div>
+
+        <!-- GOOGLE CLOUD -->
+        <div style="
+            background:white;
+            width:300px;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 5px 18px rgba(0,0,0,0.12);
+            border-top:6px solid #34a853;
+            text-align:left;">
+
+            <h2 style="color:#34a853;text-align:center;">
+                ☁ Google Cloud
+            </h2>
+
+            <h3 style="color:#333;">
+                Google Cloud Platform
+            </h3>
+
+            <p style="color:#555;line-height:1.7;">
+                Google Cloud is a cloud computing platform
+                developed by Google. It provides infrastructure,
+                data analytics, machine learning and storage services.
+            </p>
+
+            <h4 style="color:#34a853;">Popular Services</h4>
+            <ul style="color:#555;line-height:1.8;">
+                <li>Compute Engine – Virtual Machines</li>
+                <li>Cloud Storage – File Storage</li>
+                <li>BigQuery – Data Analytics</li>
+                <li>Vertex AI – AI and Machine Learning</li>
+            </ul>
+
+            <h4 style="color:#34a853;">Key Benefits</h4>
+            <p style="color:#555;line-height:1.7;">
+                Powerful data analytics, AI capabilities,
+                scalable infrastructure and global networking.
+            </p>
+
+            <p style="text-align:center;">
+                <a href="https://cloud.google.com/"
+                   target="_blank"
+                   style="color:#34a853;font-weight:bold;">
+                   Explore Google Cloud →
+                </a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+    <!-- Get Your Recommendation Section -->
+
+<section id="recommendation" style="
+    margin:40px 0;
+    padding:35px 25px;
+    background:linear-gradient(135deg,#eaf4ff,#d6eaff);
+    border-radius:15px;
+    text-align:center;">
+
+    <h2 style="
+        color:#0756a5;
+        font-size:30px;
+        margin-bottom:12px;">
+        Get Your Cloud Recommendation
+    </h2>
+
+    <p style="
+        color:#444;
+        font-size:16px;
+        line-height:1.7;
+        max-width:650px;
+        margin:0 auto 25px;">
+        Not sure which cloud service model is right for you?
+        Answer a few simple questions and discover whether
+        IaaS, PaaS or SaaS best matches your needs.
+    </p>
+
+    <div class="questionnaire">
+
+        <details>
+            <summary class="start-button">
+                Start Questionnaire →
+            </summary>
+
+            <form id="questionnaire" action="recommended" method="GET">
+
+                <p><b>1. What is your primary purpose of using cloud services?</b><br>
+                    <input type="radio" name="purpose" value="1" required> Manage servers and infrastructure.<br>
+                    <input type="radio" name="purpose" value="2"> Develop and deploy applications.<br>
+                    <input type="radio" name="purpose" value="3"> Use ready-made software.
+                </p>
+
+                <p><b>2. Who should manage the servers?</b><br>
+                    <input type="radio" name="server" value="1" required> I want to manage the servers myself.<br>
+                    <input type="radio" name="server" value="2"> Cloud provider should manage the servers.
+                </p>
+
+                <p><b>3. Do you need control over the operating system?</b><br>
+                    <input type="radio" name="control" value="1" required> Yes.<br>
+                    <input type="radio" name="control" value="2"> No.
+                </p>
+
+                <p><b>4. What type of service do you need?</b><br>
+                    <input type="radio" name="service" value="1" required> Virtual machines and storage.<br>
+                    <input type="radio" name="service" value="2"> Application development tools.<br>
+                    <input type="radio" name="service" value="3"> Ready-to-use applications.
+                </p>
+
+                <p><b>5. How much technical management do you prefer?</b><br>
+                    <input type="radio" name="management" value="1" required> Complete control and management.<br>
+                    <input type="radio" name="management" value="2"> Only application management.<br>
+                    <input type="radio" name="management" value="3"> No technical management.
+                </p>
+
+                <p><b>6. What is your main priority?</b><br>
+                    <input type="radio" name="priority" value="1" required> Flexibility and customization.<br>
+                    <input type="radio" name="priority" value="2"> Easy application development and deployment.<br>
+                    <input type="radio" name="priority" value="3"> Convenience and ready-made software.
+                </p>
+
+                <input type="submit" value="Submit">
+
+            </form>
+        </details>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FAQ -->
+<section id="faq">
+
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+        <summary>What is Cloud Computing?</summary>
+        <p>Cloud computing provides computing services such as storage, servers and software over the internet.</p>
+    </details>
+
+    <details>
+        <summary>What is IaaS?</summary>
+        <p>IaaS stands for Infrastructure as a Service. It provides virtual servers, storage and networking.</p>
+    </details>
+
+    <details>
+        <summary>What is PaaS?</summary>
+        <p>PaaS stands for Platform as a Service. It provides a platform to develop and run applications.</p>
+    </details>
+
+    <details>
+        <summary>What is SaaS?</summary>
+        <p>SaaS stands for Software as a Service. It provides ready-to-use software over the internet.</p>
+    </details>
+
+    <details>
+        <summary>Why should I use Cloud Advisor?</summary>
+        <p>Cloud Advisor helps users select a suitable cloud service model based on their requirements.</p>
+    </details>
+
+    <details>
+        <summary>Is Cloud Advisor beginner-friendly?</summary>
+        <p>Yes! It is designed to make cloud service selection simple and easy to understand.</p>
+    </details>
+
+</section>
+
+<footer>
+    <a href="about.html">About Us</a> |
+    <a href="contact.html">Contact Us</a>
+</footer>
+
+</body>
+</html>
