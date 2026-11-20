@@ -1,458 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cloud Advisor</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Advisor</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* { box-sizing: border-box; }
 
-        body {
-            margin: 0;
-            padding: 30px 20px;
-            background-color: #f4f8fc;
-            font-family: Arial, sans-serif;
-            color: #222;
-        }
+body {
+    margin: 0;
+    padding: 30px 20px;
+    background-color: #f4f8fc;
+    font-family: Arial, sans-serif;
+    color: #222;
+}
 
-        /* Complete webpage alignment */
-        main {
-            width: 100%;
-            max-width: 1100px;
-            margin: 0 auto;
-            background-color: white;
-            padding: 30px;
-            border-radius: 12px;
-        }
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+}
 
-        h1, h2, h3, h4, h5 {
-            text-align: center;
-        }
+h1, h2, h3, h4, h5 { text-align: center; }
+h1 { color: #003366; font-size: 36px; }
 
-        h1 {
-            color: #003366;
-            font-size: 36px;
-        }
+main > img {
+    display: block;
+    height: 150px;
+    width: auto;
+    margin: 20px auto;
+}
 
-        main > img {
-            display: block;
-            height: 150px;
-            width: auto;
-            margin: 20px auto;
-        }
+main > h5 {
+    padding: 12px;
+    background-color: #eaf4ff;
+    border-radius: 8px;
+}
 
-        main > h5 {
-            padding: 12px;
-            background-color: #eaf4ff;
-            border-radius: 8px;
-        }
+h2 { color: #0066cc; }
 
-        h2 {
-            color: #0066cc;
-        }
+details {
+    background-color: #eaf4ff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
 
-        details {
-            background-color: #eaf4ff;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-        }
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
 
-        summary {
-            cursor: pointer;
-            font-weight: bold;
-        }
+#how-it-works {
+    text-align: center;
+    padding: 40px 20px;
+}
 
-        #how-it-works {
-            text-align: center;
-            padding: 40px 20px;
-        }
+.steps {
+    background-color: #f4f8fc;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 700px;
+    border-radius: 10px;
+}
 
-        .steps {
-            background-color: #f4f8fc;
-            padding: 20px;
-            margin: 20px auto;
-            max-width: 700px;
-            border-radius: 10px;
-        }
+.steps h3 { color: #0066cc; }
 
-        .steps h3 {
-            color: #0066cc;
-        }
+.questionnaire {
+    text-align: left;
+    padding: 25px;
+}
 
-        .questionnaire {
-            text-align: left;
-            padding: 25px;
-        }
+.start-button {
+    background-color: #0066cc;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    display: inline-block;
+}
 
-        .start-button {
-            background-color: #0066cc;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-weight: bold;
-            display: inline-block;
-        }
+input[type="submit"] {
+    background-color: #0066cc;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
 
-        input[type="submit"] {
-            background-color: #0066cc;
-            color: white;
-            padding: 10px 25px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
+#faq {
+    width: 100%;
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: #eaf4ff;
+    border-radius: 12px;
+}
 
-        #faq {
-            width: 100%;
-            max-width: 1100px;
-            margin: 25px auto;
-            padding: 30px;
-            background-color: #eaf4ff;
-            border-radius: 12px;
-        }
+#faq details { background-color: white; }
 
-        #faq details {
-            background-color: white;
-        }
+footer {
+    text-align: center;
+    padding: 20px;
+}
 
-        footer {
-            text-align: center;
-            padding: 20px;
-        }
+footer a {
+    color: #0066cc;
+    text-decoration: none;
+    margin: 10px;
+}
 
-        footer a {
-            color: #0066cc;
-            text-decoration: none;
-            margin: 10px;
-        }
+/* Model cards */
 
-        /* Mobile responsive */
-        @media (max-width: 600px) {
-            body {
-                padding: 10px;
-            }
+.model-card {
+    background: white;
+    width: 300px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+    cursor: pointer;
+    transition: 0.3s;
+}
 
-            main {
-                padding: 15px;
-            }
+.model-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 9px 25px rgba(0,0,0,0.18);
+}
 
-            h1 {
-                font-size: 28px;
-            }
+/* Hide radio buttons */
 
-            #faq {
-                padding: 15px;
-            }
-        }
-    </style>
+.model-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Details hidden initially */
+
+.model-details {
+    display: none;
+    text-align: left;
+    background: white;
+    max-width: 950px;
+    margin: 30px auto 0;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+    line-height: 1.8;
+}
+
+/* Display selected details */
+
+#iaas:checked ~ #iaas-details,
+#paas:checked ~ #paas-details,
+#saas:checked ~ #saas-details {
+    display: block;
+}
+
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    main { padding: 15px; }
+    h1 { font-size: 28px; }
+    #faq { padding: 15px; }
+
+    .model-card {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .model-details { padding: 20px; }
+}
+</style>
 </head>
 
 <body>
-
 <main>
 
-    <header style="
-    background:linear-gradient(120deg,#071b3a,#0756a5,#168acb);
-    padding:20px 15px;
-    text-align:center;
-    border-radius:0 0 15px 15px;">
+<header style="background:linear-gradient(120deg,#071b3a,#0756a5,#168acb);padding:20px 15px;text-align:center;border-radius:0 0 15px 15px;">
 
-    <h1 style="
-    font-size:48px;
-    font-family:Arial,sans-serif;
-    font-weight:bold;
-    text-align:center;
-    letter-spacing:3px;
-    color:#ffffff;
-    text-shadow:2px 3px 8px rgba(0,0,0,0.3);
-    margin-bottom:10px;">
-
-    ☁ CLOUD <span style="color:#64d8ff;">ADVISOR</span>
-
+<h1 style="font-size:48px;font-family:Arial,sans-serif;font-weight:bold;letter-spacing:3px;color:#ffffff;text-shadow:2px 3px 8px rgba(0,0,0,0.3);margin-bottom:10px;">
+☁ CLOUD <span style="color:#64d8ff;">ADVISOR</span>
 </h1>
 
-<p style="
-    text-align:center;
-    color:#eaf6ff;
-    font-size:18px;
-    letter-spacing:1px;
-    margin-top:0;">
-
-    Discover the Right Cloud Solution for Your Needs
+<p style="color:#eaf6ff;font-size:18px;letter-spacing:1px;margin-top:0;">
+Discover the Right Cloud Solution for Your Needs
 </p>
 </header>
+
 <h5>Home | About | Services | Get Recommendation</h5>
 
-    <img src="images\images.jpeg" alt="Cloud Advisor" height="150">
+<img src="images/images.jpeg" alt="Cloud Advisor" height="150">
 
-    <!-- Cloud Computing Models Section -->
-<section id="models" style="
-    padding:60px 25px;
-    background:linear-gradient(135deg,#eaf4ff,#f4f0ff);
-    text-align:center;
-    font-family:Arial,sans-serif;">
+<!-- Cloud Computing Models -->
 
-    <h2 style="
-        color:#17365d;
-        font-size:32px;
-        margin-bottom:15px;">
-        Cloud Computing Models
-    </h2>
+<section id="models" style="padding:60px 25px;background:linear-gradient(135deg,#eaf4ff,#f4f0ff);text-align:center;font-family:Arial,sans-serif;">
 
-    <p style="
-        color:#555;
-        font-size:17px;
-        max-width:800px;
-        margin:0 auto 40px;">
-        Explore the three main cloud computing service models.
-        Understand their features, services and benefits to
-        choose the right model for your requirements.
-    </p>
+<h2 style="color:#17365d;font-size:32px;">Cloud Computing Models</h2>
 
-    <style>
-        .model-card {
-            background:white;
-            width:300px;
-            padding:25px;
-            border-radius:15px;
-            box-shadow:0 5px 18px rgba(0,0,0,0.12);
-            cursor:pointer;
-            transition:0.3s;
-        }
+<p style="color:#555;font-size:17px;max-width:800px;margin:0 auto 40px;">
+Explore the three main cloud computing service models.
+Understand their features, services and benefits to
+choose the right model for your requirements.
+</p>
 
-        .model-card:hover {
-            transform:translateY(-7px);
-            box-shadow:0 9px 25px rgba(0,0,0,0.18);
-        }
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:25px;">
 
-        .model-details {
-            display:none;
-            text-align:left;
-            background:white;
-            max-width:950px;
-            margin:30px auto 0;
-            padding:30px;
-            border-radius:15px;
-            box-shadow:0 5px 18px rgba(0,0,0,0.12);
-            line-height:1.8;
-        }
+<label for="iaas" class="model-card" style="border-top:6px solid #0078d4;">
+<h2 style="color:#0078d4;">☁ IaaS</h2>
+<h3 style="color:#333;">Infrastructure as a Service</h3>
+<p style="color:#555;line-height:1.7;">Provides virtual servers, storage and networking resources over the internet.</p>
+<b style="color:#0078d4;">Click to Explore →</b>
+</label>
 
-        .model-radio {
-            display:none;
-        }
+<label for="paas" class="model-card" style="border-top:6px solid #8e44ad;">
+<h2 style="color:#8e44ad;">☁ PaaS</h2>
+<h3 style="color:#333;">Platform as a Service</h3>
+<p style="color:#555;line-height:1.7;">Provides a platform to develop, test and deploy applications.</p>
+<b style="color:#8e44ad;">Click to Explore →</b>
+</label>
 
-        .model-radio:checked + .model-details {
-            display:block;
-        }
-    </style>
+<label for="saas" class="model-card" style="border-top:6px solid #16a085;">
+<h2 style="color:#16a085;">☁ SaaS</h2>
+<h3 style="color:#333;">Software as a Service</h3>
+<p style="color:#555;line-height:1.7;">Provides ready-to-use software through the internet.</p>
+<b style="color:#16a085;">Click to Explore →</b>
+</label>
 
-    <!-- Model Cards -->
-    <div style="
-        display:flex;
-        flex-wrap:wrap;
-        justify-content:center;
-        gap:25px;">
+</div>
 
-        <!-- IaaS Card -->
-        <label for="iaas" class="model-card"
-               style="border-top:6px solid #0078d4;">
+<!-- Radio buttons MUST be here -->
 
-            <h2 style="color:#0078d4;">
-                ☁ IaaS
-            </h2>
+<input type="radio" name="model" id="iaas" class="model-radio">
+<input type="radio" name="model" id="paas" class="model-radio">
+<input type="radio" name="model" id="saas" class="model-radio">
 
-            <h3 style="color:#333;">
-                Infrastructure as a Service
-            </h3>
+<!-- IaaS Details -->
 
-            <p style="color:#555;line-height:1.7;">
-                Provides virtual servers, storage and
-                networking resources over the internet.
-            </p>
+<div class="model-details" id="iaas-details" style="border-left:6px solid #0078d4;">
+<h2 style="color:#0078d4;">Infrastructure as a Service (IaaS)</h2>
+<p>IaaS is a cloud computing model that provides virtualized computing resources such as servers, storage and networking over the internet. Users can manage their operating systems and applications without purchasing physical hardware.</p>
 
-            <b style="color:#0078d4;">
-                Click to Explore →
-            </b>
-        </label>
+<h3 style="color:#0078d4;"><u>Main Features</u></h3>
+<ul>
+<li>Virtual machines and servers</li>
+<li>Cloud storage and networking</li>
+<li>Flexible resource management</li>
+<li>Scalable computing resources</li>
+</ul>
 
-        <!-- PaaS Card -->
-        <label for="paas" class="model-card"
-               style="border-top:6px solid #8e44ad;">
+<h3 style="color:#0078d4;"><u>Popular Examples</u></h3>
+<ul>
+<li>Amazon EC2</li>
+<li>Microsoft Azure Virtual Machines</li>
+<li>Google Compute Engine</li>
+</ul>
 
-            <h2 style="color:#8e44ad;">
-                ☁ PaaS
-            </h2>
+<h3 style="color:#0078d4;"><u>Key Benefits</u></h3>
+<p>Reduces hardware costs, provides flexibility, supports scalability and gives users more control over their infrastructure.</p>
+</div>
 
-            <h3 style="color:#333;">
-                Platform as a Service
-            </h3>
+<!-- PaaS Details -->
 
-            <p style="color:#555;line-height:1.7;">
-                Provides a platform to develop, test
-                and deploy applications.
-            </p>
+<div class="model-details" id="paas-details" style="border-left:6px solid #8e44ad;">
+<h2 style="color:#8e44ad;">Platform as a Service (PaaS)</h2>
+<p>PaaS is a cloud computing model that provides a platform for developers to build, test, run and deploy applications without managing the underlying infrastructure.</p>
 
-            <b style="color:#8e44ad;">
-                Click to Explore →
-            </b>
-        </label>
+<h3 style="color:#8e44ad;"><u>Main Features</u></h3>
+<ul>
+<li>Application development tools</li>
+<li>Database management</li>
+<li>Development and testing environment</li>
+<li>Automatic infrastructure management</li>
+</ul>
 
-        <!-- SaaS Card -->
-        <label for="saas" class="model-card"
-               style="border-top:6px solid #16a085;">
+<h3 style="color:#8e44ad;"><u>Popular Examples</u></h3>
+<ul>
+<li>Google App Engine</li>
+<li>Microsoft Azure App Service</li>
+<li>Heroku</li>
+</ul>
 
-            <h2 style="color:#16a085;">
-                ☁ SaaS
-            </h2>
+<h3 style="color:#8e44ad;"><u>Key Benefits</u></h3>
+<p>Saves development time, reduces infrastructure management work, supports collaboration and makes application deployment easier.</p>
+</div>
 
-            <h3 style="color:#333;">
-                Software as a Service
-            </h3>
+<!-- SaaS Details -->
 
-            <p style="color:#555;line-height:1.7;">
-                Provides ready-to-use software
-                through the internet.
-            </p>
+<div class="model-details" id="saas-details" style="border-left:6px solid #16a085;">
+<h2 style="color:#16a085;">Software as a Service (SaaS)</h2>
+<p>SaaS is a cloud computing model that provides ready-to-use software applications through the internet. Users can access the software using a web browser without installing or maintaining it themselves.</p>
 
-            <b style="color:#16a085;">
-                Click to Explore →
-            </b>
-        </label>
+<h3 style="color:#16a085;"><u>Main Features</u></h3>
+<ul>
+<li>Access through the internet</li>
+<li>No complex installation required</li>
+<li>Automatic software updates</li>
+<li>Subscription-based pricing options</li>
+</ul>
 
-    </div>
+<h3 style="color:#16a085;"><u>Popular Examples</u></h3>
+<ul>
+<li>Google Docs</li>
+<li>Gmail</li>
+<li>Microsoft 365</li>
+<li>Dropbox</li>
+</ul>
 
-    <!-- IaaS Details -->
-    <input type="radio" name="model"
-           id="iaas" class="model-radio">
-
-    <div class="model-details"
-         style="border-left:6px solid #0078d4;">
-
-        <h2 style="color:#0078d4;">
-            Infrastructure as a Service (IaaS)
-        </h2>
-
-        <p>
-            IaaS is a cloud computing model that provides
-            virtualized computing resources such as servers,
-            storage and networking over the internet.
-            Users can manage their operating systems and
-            applications without purchasing physical hardware.
-        </p>
-
-        <h3 style="color:#0078d4;"><u>Main Features</u></h3>
-        <ul>
-            <li>Virtual machines and servers</li>
-            <li>Cloud storage and networking</li>
-            <li>Flexible resource management</li>
-            <li>Scalable computing resources</li>
-        </ul>
-
-        <h3 style="color:#0078d4;"><u>Popular Examples</u></h3>
-        <ul>
-            <li>Amazon EC2</li>
-            <li>Microsoft Azure Virtual Machines</li>
-            <li>Google Compute Engine</li>
-        </ul>
-
-        <h3 style="color:#0078d4;"><u>Key Benefits</u></h3>
-        <p>
-            Reduces hardware costs, provides flexibility,
-            supports scalability and gives users more control
-            over their infrastructure.
-        </p>
-
-    </div>
-
-    <!-- PaaS Details -->
-    <input type="radio" name="model"
-           id="paas" class="model-radio">
-
-    <div class="model-details"
-         style="border-left:6px solid #8e44ad;">
-
-        <h2 style="color:#8e44ad;">
-            Platform as a Service (PaaS)
-        </h2>
-
-        <p>
-            PaaS is a cloud computing model that provides
-            a platform for developers to build, test,
-            run and deploy applications without managing
-            the underlying infrastructure.
-        </p>
-
-        <h3 style="color:#8e44ad;"><u>Main Features</u></h3>
-        <ul>
-            <li>Application development tools</li>
-            <li>Database management</li>
-            <li>Development and testing environment</li>
-            <li>Automatic infrastructure management</li>
-        </ul>
-
-        <h3 style="color:#8e44ad;"><u>Popular Examples</u></h3>
-        <ul>
-            <li>Google App Engine</li>
-            <li>Microsoft Azure App Service</li>
-            <li>Heroku</li>
-        </ul>
-
-        <h3 style="color:#8e44ad;"><u>Key Benefits</u></h3>
-        <p>
-            Saves development time, reduces infrastructure
-            management work, supports collaboration and
-            makes application deployment easier.
-        </p>
-
-    </div>
-
-    <!-- SaaS Details -->
-    <input type="radio" name="model"
-           id="saas" class="model-radio">
-
-    <div class="model-details"
-         style="border-left:6px solid #16a085;">
-
-        <h2 style="color:#16a085;">
-            Software as a Service (SaaS)
-        </h2>
-
-        <p>
-            SaaS is a cloud computing model that provides
-            ready-to-use software applications through
-            the internet. Users can access the software
-            using a web browser without installing or
-            maintaining it themselves.
-        </p>
-
-        <h3 style="color:#16a085;"><u>Main Features</u></h3>
-        <ul>
-            <li>Access through the internet</li>
-            <li>No complex installation required</li>
-            <li>Automatic software updates</li>
-            <li>Subscription-based pricing options</li>
-        </ul>
-
-        <h3 style="color:#16a085;"><u>Popular Examples</u></h3>
-        <ul>
-            <li>Google Docs</li>
-            <li>Gmail</li>
-            <li>Microsoft 365</li>
-            <li>Dropbox</li>
-        </ul>
-
-        <h3 style="color:#16a085;"><u>Key Benefits</u></h3>
-        <p>
-            Easy accessibility, low maintenance,
-            automatic updates and reduced software
-            installation costs.
-        </p>
-
-    </div>
+<h3 style="color:#16a085;"><u>Key Benefits</u></h3>
+<p>Easy accessibility, low maintenance, automatic updates and reduced software installation costs.</p>
+</div>
 
 </section>
 
